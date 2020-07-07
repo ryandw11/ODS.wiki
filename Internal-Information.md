@@ -1,0 +1,22 @@
+This page has information about the internal workings of ODS. If you are a beginner and/or do not care about very performance than you do not need to read this page. (By performance we mean squeezing every bit of performance. ODS is very performant on its own and in almost all scenarios you do not need to worry about it.)
+
+# File Format
+## Compression
+ODS supports 3 compression modes: `NONE`, `GZIP`, and `ZLIB`.
+
+## Tag Limitations
+### Tag Names
+Tag names can only container 32,767 characters.
+### Tag Limitations
+Tags can only contain `2,147,483,647 bytes` or `2 GB` of information. This includes the header of tags.  
+
+  
+# File Performance
+This is specific to ODS for Java.
+## Compression
+In ODS files are compressed using the built in input/output streams that Java provides.  
+### Memory Usage
+The memory usage of compressed files will be slightly higher when getting information from a file.  
+  
+When no file compression is used ODS streams bytes from the file using a MappedByteBuffer.
+If you are storing a large amount of data it might be useful to store it in a non-compressed file if you have the space. Another option is to store the data in multiple ODS files.
