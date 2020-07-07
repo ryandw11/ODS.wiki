@@ -58,3 +58,45 @@ Please see the page on internal notes for possible differences in memory usage.
 `NONE` - There is zero compression.  
 `GZIP` - Compression using GZIP.  
 `ZLIB` - Compression using ZLIB.  
+
+## The Tag System
+ODS uses tags to store data within files. Each primitive data type has its own tag. [For a complete list of tags see the Java Documentation](https://ryandw11.github.io/ODS/me/ryandw11/ods/tags/package-summary.html).  
+  
+Each tag has two things: A name and value. *Note: Tag names do not need to be unique.*  
+Here is an example of a string tag with a name of `sentance` and a value of `ODS is Cool!`:
+```java
+StringTag myString = new StringTag("sentance", "ODS is Cool!");
+```
+**Note: It is preferred to use a camel case naming convention for primitive tags while ObjectTags are uppercase.**  
+  
+To retrieve the value of a tag you can simply use:
+```java
+String value = myString.getValue();
+```
+List, Map, and Object tags have additional methods to improve their usability. Check the Java Documentation for more information.  
+
+### Object Tags
+Object Tags allow you to group multiple tags together. (This is where Object Data Structure gets its name)  
+You can add an unlimited amount of tags to an Object (including other object tags). This system allows you to make a hierarchy of objects.  
+  
+ObjectTags do not need to be initialized with a value (although they can be).
+```java
+ObjectTag carTag = new ObjectTag("Car");
+```
+You can add tags to the object via the addTag() method.
+```java
+carTag.addTag(new StringTag("type", "Jeep"));
+carTag.addTag(new IntTag("gas", 20));
+```
+You can grab a tag from an object by its name.
+```java
+String carType = carTag.getTag("type");
+// It might be a good idea to check if the object has the desired tag:
+carTag.hasTag("type");
+```
+  
+Objects can be automatically serialized into an object tag. [See this page for more information on object serialization](Object-Serialization).
+
+## Saving Tags to a file.
+There are multiple way tags can be saved to a file.
+### 1) Saving a list of tags.
