@@ -56,7 +56,7 @@ ObjectDataStructure ods = new ObjectDataStructure(new File("example.ods"), Compr
 ```
 ### Compression Options
 Compression just reduces the size of the file. There is zero difference between compression types for the most part.  
-Please see the page on internal notes for possible differences in memory usage.  
+Please see the page on [internal notes](Internal-Information#memory-usage) for possible differences in memory usage.  
 `NONE` - There is zero compression.  
 `GZIP` - Compression using GZIP.  
 `ZLIB` - Compression using ZLIB.  
