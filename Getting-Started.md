@@ -1,6 +1,8 @@
 # Navigation
 - [Using ODS]()
 - [Creating an ODS file](#creating-an-ods-file)
+  - [The Tag System](#the-tag-system)
+  - [Saving Tags to a File](#saving-tags-to-a-file)
 # Using ODS
 There are many ways to use ODS in your project.
 ## 1) Apache Maven
@@ -97,6 +99,20 @@ carTag.hasTag("type");
   
 Objects can be automatically serialized into an object tag. [See this page for more information on object serialization](Object-Serialization).
 
-## Saving Tags to a file.
+## Saving Tags to a File
 There are multiple way tags can be saved to a file.
 ### 1) Saving a list of tags.
+This method takes in a list of tags saves it to the specified file. **(This overrides existing data in the file)**  
+If the file does not exist than it is automatically created. **Note: It does not create directories.**
+```java
+List<Tag<?>> tags = new ArrayList<>();
+tags.add(carTag);
+ods.save(tags);
+```
+
+### 2) Appending a tag(s) to the root file.
+Coming Soon
+### 3) Replacing a tag.
+Coming Soon
+### 4) Using the Set method.
+Coming Soon
