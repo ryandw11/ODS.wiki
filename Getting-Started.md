@@ -44,7 +44,28 @@ To use snapshot builds of ods put the following in your pom.xml:
 `{version}` is the snapshot version you want to use. [A list of versions can be found here.](https://repo.thevideogamevillage.com/#browse/browse:maven-snapshots:me%2Fryandw11%2Fods).
 
 ## 2) Gradle
-Coming Soon
+Using Gradle is very similar to Maven. The versioning of Maven applies to Gradle
+### Releases
+```gradle
+repositories {
+    maven { url 'https://repo.thevideogamevillage.com/repository/maven-releases/' }
+}
+    
+dependencies {
+    implementation 'com.ryandw11:ods:{version}'
+}
+```
+
+### Snapshots
+```gradle
+repositories {
+    maven { url 'https://repo.thevideogamevillage.com/repository/maven-snapshots/' }
+}
+    
+dependencies {
+    implementation 'com.ryandw11:ods:{version}'
+}
+```
 ## 3) Fat Jar
 You can also just included the pre-compiled ODS jar into your project.  
 Pre-compiled jars are only available for releases of ODS. [You can find the download for the jar here](https://github.com/ryandw11/ODS/releases)
