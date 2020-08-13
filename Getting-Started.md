@@ -17,7 +17,7 @@ To use the latest release version put the following in your pom.xml:
 ```xml
 <repository>
     <id>Ryandw11</id>
-    <url>https://repo.thevideogamevillage.com/repository/maven-releases/</url>
+    <url>https://repo.ryandw11.com/repository/maven-releases/</url>
 </repository>
 
 <dependency>
@@ -32,7 +32,7 @@ To use snapshot builds of ods put the following in your pom.xml:
 ```xml
 <repository>
     <id>Ryandw11-SNAPSHOT</id>
-    <url>https://repo.thevideogamevillage.com/repository/maven-snapshots/</url>
+    <url>https://repo.ryandw11.com/repository/maven-snapshots/</url>
 </repository>
 
 <dependency>
@@ -41,14 +41,14 @@ To use snapshot builds of ods put the following in your pom.xml:
   <version>{version}</version>
 </dependency>
 ```
-`{version}` is the snapshot version you want to use. [A list of versions can be found here.](https://repo.thevideogamevillage.com/#browse/browse:maven-snapshots:me%2Fryandw11%2Fods).
+`{version}` is the snapshot version you want to use. [A list of versions can be found here.](https://repo.ryandw11.com/#browse/browse:maven-snapshots:me%2Fryandw11%2Fods).
 
 ## 2) Gradle
 Using Gradle is very similar to Maven. The versioning of Maven applies to Gradle
 ### Releases
 ```gradle
 repositories {
-    maven { url 'https://repo.thevideogamevillage.com/repository/maven-releases/' }
+    maven { url 'https://repo.ryandw11.com/repository/maven-releases/' }
 }
     
 dependencies {
@@ -59,7 +59,7 @@ dependencies {
 ### Snapshots
 ```gradle
 repositories {
-    maven { url 'https://repo.thevideogamevillage.com/repository/maven-snapshots/' }
+    maven { url 'https://repo.ryandw11.com/repository/maven-snapshots/' }
 }
     
 dependencies {
