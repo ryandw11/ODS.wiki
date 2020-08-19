@@ -132,8 +132,22 @@ ods.save(tags);
 ```
 
 ### 2) Appending a tag(s) to the root file.
-Coming Soon
+You can append a tag by using the [`append()`](https://ryandw11.github.io/ODS/me/ryandw11/ods/ObjectDataStructure.html#append(me.ryandw11.ods.Tag)), [`appendAll()`](https://ryandw11.github.io/ODS/me/ryandw11/ods/ObjectDataStructure.html#appendAll(java.util.List)), and [`set()`](https://ryandw11.github.io/ODS/me/ryandw11/ods/ObjectDataStructure.html#set(java.lang.String,me.ryandw11.ods.Tag)) methods.
+#### Append
+You can append a single tag by using the append() method.
+```java
+ods.append(new StringTag("Test", "TestTag"));
+```
+#### Append All
+You can append multiple tags by using the appendAll() method.
+```java
+ods.appendAll(listOfTags);
+```
 ### 3) Replacing a tag.
-Coming Soon
+You can replace tags by using the [`replaceData()`](https://ryandw11.github.io/ODS/me/ryandw11/ods/ObjectDataStructure.html#replaceData(java.lang.String,me.ryandw11.ods.Tag)) and [`set()`](https://ryandw11.github.io/ODS/me/ryandw11/ods/ObjectDataStructure.html#set(java.lang.String,me.ryandw11.ods.Tag)) methods.
+```java
+ods.replaceData("Example.Key", new StringTag("Key", "Example Key String"));
+```
 ### 4) Using the Set method.
-Coming Soon
+The set method is very powerful and can accomplish a ton of tasks.   
+[Please see this page for how to use the set method](set)
