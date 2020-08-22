@@ -20,3 +20,6 @@ The memory usage of compressed files will be slightly higher when getting inform
   
 When no file compression is used ODS streams bytes from the file using a MappedByteBuffer.
 If you are storing a large amount of data it might be useful to store it in a non-compressed file if you have the space. Another option is to store the data in multiple ODS files.
+
+## Custom Tags
+Custom tags use Java Reflection in order to create an instance of the tag. This can slow down file reading depending on how often files with custom tags are read. (Note: ODS will only use reflection when the custom tag is retrieved using the `get()` or `getAll()` methods. This has no affect when the custom tag is not being retrieved.)
