@@ -73,15 +73,19 @@ Pre-compiled jars are only available for releases of ODS. [You can find the down
 # Creating an ODS file.
 Creating an ods file is very simple, you just simply construct the `ObjectDataStructure` class with the file and compression option.
 ```java
-ObjectDataStructure ods = new ObjectDataStructure(new File("example.ods"), Compression.GZIP);
+ObjectDataStructure ods = new ObjectDataStructure(new File("example.ods"), new GZIPCompression());
 ```
 ### Compression Options
 Compression just reduces the size of the file. There is zero difference between compression types for the most part.  
+*Note:* This has changed as of version 1.0.3. The compression now requires a class that implements Compressor instead of an Enum.  
 Please see the page on [internal notes](Internal-Information#memory-usage) for possible differences in memory usage.  
-`NONE` - There is zero compression.  
-`GZIP` - Compression using GZIP.  
-`ZLIB` - Compression using ZLIB.  
-
+  
+Built in Compressors:  
+`NoCompression` - There is zero compression.  
+`GZIPCompression` - Compression using GZIP.  
+`ZLIBCompression` - Compression using ZLIB.  
+  
+You can also add your own compression algorithms or use addons (such as ODSCompressionPlus).
 ## The Tag System
 ODS uses tags to store data within files. Each primitive data type has its own tag. [For a complete list of tags see the Java Documentation](https://ryandw11.github.io/ODS/me/ryandw11/ods/tags/package-summary.html).  
   
