@@ -2,7 +2,8 @@ This page has information about the internal workings of ODS. If you are a begin
 
 # File Format
 ## Compression
-ODS supports 3 compression modes: `NONE`, `GZIP`, and `ZLIB`.
+ODS supports 3 compression modes by default: `NONE`, `GZIP`, and `ZLIB`.  
+Additional compression formats can be added in.
 
 ## Tag Limitations
 ### Tag Names
